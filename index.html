@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titan - Download</title>
+  <style>
+    :root { --bg: #000; --panel: #0b0c0e; --line: #1c1f24; --text: #f3f4f6; --muted: #8b919a; --blue: #3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
+      font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+    .card { width: min(520px, 92vw); padding: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-align: center; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 30px; font-weight: 700; letter-spacing: 4px; }
+    .brand svg { width: 38px; height: 38px; color: var(--blue); }
+    .sub { color: var(--muted); font-size: 12px; margin: 6px 0 28px; }
+    p { color: var(--muted); margin: 0 0 28px; }
+    a.dl { display: inline-block; padding: 14px 28px; background: var(--blue); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+    a.dl:hover { filter: brightness(1.1); }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: left; }
+    .note b { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h30M20 7v28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></svg>
+      TITAN
+    </div>
+    <div class="sub">Trading.Intelligence.Tactical.Automation.Network</div>
+    <p>Automated futures trading for prop firm accounts.</p>
+    <a class="dl" id="dl" href="https://github.com/sagepersonalai-ai/titan-releases/releases/latest">Download for Windows</a>
+    <div class="meta" id="meta">Windows 10 / 11, 64-bit</div>
+    <div class="note">
+      <b>Installing:</b> run the downloaded file and click Install. If Windows SmartScreen appears, click <b>More info</b>, then <b>Run anyway</b>.<br>
+      <b>Updates:</b> Titan checks for new versions when it starts and shows an <b>Install update</b> button in its notifications.
+    </div>
+  </main>
+  <script>
+    // Point the button straight at the newest installer.
+    fetch('https://api.github.com/repos/sagepersonalai-ai/titan-releases/releases/latest')
+      .then((r) => r.json())
+      .then((rel) => {
+        const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+        if (!exe) return;
+        document.getElementById('dl').href = exe.browser_download_url;
+        document.getElementById('meta').textContent =
+          `Version ${rel.tag_name.replace(/^v/, '')} · ${Math.round(exe.size / 1048576)} MB · Windows 10 / 11, 64-bit`;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
